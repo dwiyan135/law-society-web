@@ -9,9 +9,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm run build",
-    "figma:verify": "node scripts/verify-figma-assets.mjs",
-    "audit:source": "node scripts/audit-project.mjs",
-    "smoke:server": "node scripts/smoke-server.mjs",
+    "figma:verify": "node tooling/verify-figma-assets.mjs",
+    "audit:source": "node tooling/audit-project.mjs",
+    "smoke:server": "node tooling/smoke-server.mjs",
     "verify": "npm run figma:verify && npm run check && npm run audit:source && npm run smoke:server"
   },
   "dependencies": {

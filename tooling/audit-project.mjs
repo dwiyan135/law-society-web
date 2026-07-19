@@ -29,11 +29,11 @@ const sourceEntries = await Promise.all(sourceFiles.map(async (file) => [file, a
 const source = sourceEntries.map(([, content]) => content).join("\n");
 
 const css = await read("src/app/globals.css");
-const header = await read("src/components/header.tsx");
-const anniversary = await read("src/components/anniversary-banner.tsx");
-const carousel = await read("src/components/news-carousel.tsx");
+const header = await read("src/shell/header/header.tsx");
+const anniversary = await read("src/features/homepage/anniversary/anniversary-banner.tsx");
+const carousel = await read("src/features/news/components/news-carousel.tsx");
 const apiRoute = await read("src/app/api/news/route.ts");
-const navigation = await read("src/data/navigation.ts");
+const navigation = await read("src/shell/navigation/navigation-data.ts");
 const gitignore = await read(".gitignore");
 const envExample = await read(".env.example");
 const packageJson = JSON.parse(await read("package.json"));
@@ -111,7 +111,7 @@ record(
 record(
   "API_BOUNDARY",
   apiRoute.includes('process.env.NEWS_USE_FIXTURE === "true"')
-    && apiRoute.includes("GUARDIAN_API_KEY")
+    && apiRoute.includes("LAW_SOCIETY_NEWS_API_KEY")
     && apiRoute.includes("REQUEST_TIMEOUT_MS")
     && apiRoute.includes("controller.abort()")
     && apiRoute.includes("articles.length < 6")
@@ -124,16 +124,16 @@ record("NO_DEAD_HASH_LINKS", deadHashLinks === 0, `${deadHashLinks} hash-only hr
 record(
   "NO_REMOTE_FIGMA_RUNTIME_ASSETS",
   !source.includes("figma.com/api/mcp/asset"),
-  "Runtime source references local /figma assets only.",
+  "Runtime source references approved local assets only.",
 );
 record(
   "SECRET_BOUNDARY",
-  !source.includes("NEXT_PUBLIC_GUARDIAN_API_KEY")
+  !source.includes("NEXT_PUBLIC_LAW_SOCIETY_NEWS_API_KEY")
     && !source.includes("NEXT_PUBLIC_API_KEY")
     && gitignore.includes(".env*")
     && gitignore.includes("!.env.example")
-    && envExample.includes("GUARDIAN_API_KEY=")
-    && !/[A-Za-z0-9_-]{32,}/.test(envExample.replace(/NEWS_USE_FIXTURE/g, "")),
+    && envExample.includes("LAW_SOCIETY_NEWS_API_KEY=replace_with_your_own_guardian_key")
+    && !/[A-Za-z0-9_-]{32,}/.test(envExample.replace(/replace_with_your_own_guardian_key/g, "")),
   "Guardian key remains server-only and local environment files are ignored.",
 );
 

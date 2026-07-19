@@ -75,7 +75,7 @@ function assert(condition, message) {
 }
 
 await withServer(
-  { NEWS_USE_FIXTURE: "true", GUARDIAN_API_KEY: "" },
+  { NEWS_USE_FIXTURE: "true", LAW_SOCIETY_NEWS_API_KEY: "" },
   async (baseUrl) => {
     const page = await fetch(baseUrl);
     const html = await page.text();
@@ -94,12 +94,12 @@ await withServer(
 console.log("PASS SERVER_FIXTURE_SMOKE");
 
 await withServer(
-  { NEWS_USE_FIXTURE: "false", GUARDIAN_API_KEY: "" },
+  { NEWS_USE_FIXTURE: "false", LAW_SOCIETY_NEWS_API_KEY: "" },
   async (baseUrl) => {
     const api = await fetch(`${baseUrl}/api/news`, { cache: "no-store" });
     const payload = await api.json();
     assert(api.status === 503, `Missing-key API returned ${api.status}; expected 503.`);
-    assert(typeof payload.message === "string" && payload.message.includes("GUARDIAN_API_KEY"), "Missing-key API response is not actionable.");
+    assert(typeof payload.message === "string" && payload.message.includes("LAW_SOCIETY_NEWS_API_KEY"), "Missing-key API response is not actionable.");
   },
 );
 console.log("PASS SERVER_MISSING_KEY_SMOKE");
