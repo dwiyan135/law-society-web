@@ -215,7 +215,7 @@ export function NewsCarousel() {
                     </p>
                     <p className="press-description">{article.description}</p>
                     <a className="press-more" href={article.url} target="_blank" rel="noopener noreferrer">
-                      More detail <span aria-hidden="true">⟶</span>
+                      Read more <span aria-hidden="true">⟶</span>
                     </a>
                   </div>
                 </article>
