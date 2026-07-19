@@ -7,8 +7,8 @@ This is a frontend test implementation. It does not introduce authentication, a 
 ## Main decisions
 
 - Next.js App Router and TypeScript provide a maintainable component and deployment model.
-- Figma assets are local files under `public/figma`; runtime rendering never depends on temporary Figma asset URLs.
-- Navigation content is defined once in `src/data/navigation.ts` and consumed by desktop, mobile, and search behavior.
+- Approved assets are organized under `public/brand`, `public/media`, and `public/decorations`; runtime rendering never depends on temporary export URLs.
+- Navigation content is defined once in `src/shell/navigation/navigation-data.ts` and consumed by desktop, mobile, and search behavior.
 - The mega-menu is an accessible modal dialog whose presentation changes by breakpoint, rather than separate divergent implementations.
 - The desktop drawer uses `100dvh`, vertical overflow, overscroll containment, and a 900px reference minimum so short viewports remain usable without destroying the Figma proportions.
 - Homepage sections use semantic components and document flow rather than reproducing the entire 5602px canvas with absolute positioning.
@@ -47,6 +47,6 @@ Failure modes are contained inside Media & Press:
 
 ## Operational concerns
 
-- Store only `GUARDIAN_API_KEY` in deployment secrets.
+- Store only `LAW_SOCIETY_NEWS_API_KEY` in deployment secrets.
 - Commit the local Figma assets; never commit `.env.local`.
 - Run `npm run verify`, `npm audit --omit=dev`, and the browser matrix before submission and after deployment.

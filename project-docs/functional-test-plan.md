@@ -60,7 +60,7 @@ Set:
 
 ```env
 NEWS_USE_FIXTURE=true
-GUARDIAN_API_KEY=
+LAW_SOCIETY_NEWS_API_KEY=
 ```
 
 1. Reload under Slow 3G and confirm skeletons appear.
@@ -79,7 +79,7 @@ Missing-key test:
 
 ```env
 NEWS_USE_FIXTURE=false
-GUARDIAN_API_KEY=
+LAW_SOCIETY_NEWS_API_KEY=
 ```
 
 Expected: `/api/news` returns 503; homepage shows friendly error and retry.
@@ -88,7 +88,7 @@ Live test:
 
 ```env
 NEWS_USE_FIXTURE=false
-GUARDIAN_API_KEY=<stored locally>
+LAW_SOCIETY_NEWS_API_KEY=<stored locally>
 ```
 
 Expected: `/api/news` returns 200, `source` is `guardian`, and at least six normalized articles exist. Never paste or commit the key.

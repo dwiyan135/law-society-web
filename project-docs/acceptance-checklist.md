@@ -9,7 +9,7 @@
 
 ## Visual
 
-- [ ] Exact Figma assets exist in `public/figma` and `npm run figma:verify` passes.
+- [ ] Exact approved assets exist under `public/brand`, `public/media`, and `public/decorations`, and `npm run figma:verify` passes.
 - [ ] Desktop hero uses Lady Justice, skyline, maroon geometry, logo, social links, and 128px right rail.
 - [ ] Mobile hero uses the 105px right rail and reference composition.
 - [ ] Statutory cards are 4-up desktop and 2 × 2 mobile.
