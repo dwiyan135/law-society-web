@@ -21,7 +21,7 @@ export const newsFixture: NewsArticle[] = [
       "Legal institutions continue to strengthen professional standards, public confidence and access to justice.",
     publishedAt: "2026-06-30T08:00:00Z",
     url: "https://www.theguardian.com/law",
-    imageUrl: "/figma/press-1.jpg",
+    imageUrl: "/media/press/fallback-01.jpg",
     section: "Law",
   },
   {
@@ -31,7 +31,7 @@ export const newsFixture: NewsArticle[] = [
       "Digital tools are changing how legal teams collaborate, manage knowledge and serve their clients.",
     publishedAt: "2026-06-22T08:00:00Z",
     url: "https://www.theguardian.com/technology",
-    imageUrl: "/figma/press-2.jpg",
+    imageUrl: "/media/press/fallback-02.jpg",
     section: "Technology",
   },
   {
@@ -41,7 +41,7 @@ export const newsFixture: NewsArticle[] = [
       "Community programmes and new service models are helping more people obtain timely legal assistance.",
     publishedAt: "2026-06-14T08:00:00Z",
     url: "https://www.theguardian.com/society",
-    imageUrl: "/figma/press-3.jpg",
+    imageUrl: "/media/press/fallback-03.jpg",
     section: "Society",
   },
   {
@@ -51,7 +51,7 @@ export const newsFixture: NewsArticle[] = [
       "Continuous education helps practitioners respond confidently to regulatory and technological change.",
     publishedAt: "2026-06-05T08:00:00Z",
     url: "https://www.theguardian.com/education",
-    imageUrl: "/figma/press-1.jpg",
+    imageUrl: "/media/press/fallback-01.jpg",
     section: "Education",
   },
   {
@@ -61,7 +61,7 @@ export const newsFixture: NewsArticle[] = [
       "Cross-border networks are connecting practitioners and supporting the exchange of legal knowledge.",
     publishedAt: "2026-05-27T08:00:00Z",
     url: "https://www.theguardian.com/world/asia-pacific",
-    imageUrl: "/figma/press-2.jpg",
+    imageUrl: "/media/press/fallback-02.jpg",
     section: "Asia Pacific",
   },
   {
@@ -71,7 +71,7 @@ export const newsFixture: NewsArticle[] = [
       "Lawyers and policymakers are examining governance, accountability and ethical use of artificial intelligence.",
     publishedAt: "2026-05-19T08:00:00Z",
     url: "https://www.theguardian.com/technology/artificialintelligenceai",
-    imageUrl: "/figma/press-3.jpg",
+    imageUrl: "/media/press/fallback-03.jpg",
     section: "AI",
   },
 ];

@@ -3,8 +3,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { CloseIcon } from "@/components/icons";
-import { figmaAssets } from "@/lib/figma-assets";
+import { figmaAssets } from "@/shared/assets/figma-assets";
+import { CloseIcon } from "@/shared/ui/icons";
 
 export function AnniversaryBanner() {
   const [open, setOpen] = useState(false);

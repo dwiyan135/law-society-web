@@ -2,13 +2,13 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { CloseIcon, MenuIcon } from "@/components/icons";
+import { figmaAssets } from "@/shared/assets/figma-assets";
+import { CloseIcon, MenuIcon } from "@/shared/ui/icons";
 import {
   navigationSections,
   searchableNavigation,
   socialLinks,
-} from "@/data/navigation";
-import { figmaAssets } from "@/lib/figma-assets";
+} from "@/shell/navigation/navigation-data";
 
 function isExternalLink(href: string) {
   return href.startsWith("http://") || href.startsWith("https://");

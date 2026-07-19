@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { newsFixture, type NewsArticle, type NewsResponse } from "@/lib/news";
+import { newsFixture, type NewsArticle, type NewsResponse } from "@/features/news/server/news-service";
 
 const GUARDIAN_ENDPOINT = "https://content.guardianapis.com/search";
 const REQUEST_TIMEOUT_MS = 10_000;
@@ -54,10 +54,10 @@ export async function GET() {
     return json(payload);
   }
 
-  const apiKey = process.env.GUARDIAN_API_KEY?.trim();
+  const apiKey = process.env.LAW_SOCIETY_NEWS_API_KEY?.trim();
   if (!apiKey) {
     return json(
-      { message: "Guardian API is not configured. Set GUARDIAN_API_KEY or enable NEWS_USE_FIXTURE." },
+      { message: "Guardian API is not configured. Set LAW_SOCIETY_NEWS_API_KEY or enable NEWS_USE_FIXTURE." },
       503,
     );
   }
@@ -95,7 +95,7 @@ export async function GET() {
       description: stripHtml(item.fields?.trailText),
       publishedAt: item.webPublicationDate,
       url: item.webUrl,
-      imageUrl: item.fields?.thumbnail || `/images/news-fallback-${(index % 3) + 1}.svg`,
+      imageUrl: item.fields?.thumbnail || `/media/news/fallback-0${(index % 3) + 1}.svg`,
       section: item.sectionName || "News",
     }));
 

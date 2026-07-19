@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
-import { TextArrow } from "@/components/text-arrow";
-import { figmaAssets } from "@/lib/figma-assets";
+import { figmaAssets } from "@/shared/assets/figma-assets";
+import { TextArrow } from "@/shared/ui/text-arrow";
 
 export function CareerBanner() {
   return (

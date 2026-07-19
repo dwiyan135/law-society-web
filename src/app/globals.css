@@ -52,7 +52,7 @@ button:disabled { cursor: not-allowed; }
   background-color: var(--paper);
   background-image:
     linear-gradient(95deg, rgba(255,255,255,.78), rgba(255,255,255,.28)),
-    url("/figma/paper-texture-2.png");
+    url("/decorations/paper/texture-secondary.png");
   background-size: cover;
 }
 .section-kicker {
@@ -477,7 +477,7 @@ button:disabled { cursor: not-allowed; }
 .torn-edge-bottom {
   bottom: -2px;
   height: 92px;
-  background-image: url("/figma/torn-top.png");
+  background-image: url("/decorations/paper/torn-top.png");
 }
 
 /* Functions */
@@ -653,7 +653,7 @@ button:disabled { cursor: not-allowed; }
 .anniversary-torn {
   bottom: -2px;
   height: 170px;
-  background-image: url("/figma/torn-bottom.png");
+  background-image: url("/decorations/paper/torn-bottom.png");
 }
 
 /* Road */
@@ -744,7 +744,7 @@ button:disabled { cursor: not-allowed; }
 .legal-torn {
   bottom: -1px;
   height: 130px;
-  background-image: url("/figma/torn-section.png");
+  background-image: url("/decorations/paper/torn-section.png");
 }
 
 /* Press */

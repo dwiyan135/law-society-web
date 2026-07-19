@@ -3,8 +3,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons";
-import type { NewsArticle, NewsResponse } from "@/lib/news";
+import type { NewsArticle, NewsResponse } from "@/features/news/server/news-service";
+import { ArrowLeftIcon, ArrowRightIcon } from "@/shared/ui/icons";
 
 function formatDate(value: string) {
   const date = new Date(value);
@@ -204,7 +204,7 @@ export function NewsCarousel() {
                       alt=""
                       onError={(event) => {
                         event.currentTarget.onerror = null;
-                        event.currentTarget.src = "/figma/press-1.jpg";
+                        event.currentTarget.src = "/media/press/fallback-01.jpg";
                       }}
                     />
                   </a>

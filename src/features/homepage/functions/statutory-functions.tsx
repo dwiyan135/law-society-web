@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { figmaAssets } from "@/lib/figma-assets";
+import { figmaAssets } from "@/shared/assets/figma-assets";
 
 const functions = [
   {

@@ -1,12 +1,12 @@
-import { AnniversaryBanner } from "@/components/anniversary-banner";
-import { CareerBanner } from "@/components/career-banner";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { Hero } from "@/components/hero";
-import { LegalSupport } from "@/components/legal-support";
-import { NewsCarousel } from "@/components/news-carousel";
-import { RoadTo2027 } from "@/components/road-to-2027";
-import { StatutoryFunctions } from "@/components/statutory-functions";
+import { AnniversaryBanner } from "@/features/homepage/anniversary/anniversary-banner";
+import { CareerBanner } from "@/features/homepage/career/career-banner";
+import { Hero } from "@/features/homepage/hero/hero";
+import { LegalSupport } from "@/features/homepage/legal-support/legal-support";
+import { RoadTo2027 } from "@/features/homepage/roadmap/road-to-2027";
+import { StatutoryFunctions } from "@/features/homepage/functions/statutory-functions";
+import { NewsCarousel } from "@/features/news/components/news-carousel";
+import { Footer } from "@/shell/footer/footer";
+import { Header } from "@/shell/header/header";
 
 export default function Home() {
   return (

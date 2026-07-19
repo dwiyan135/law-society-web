@@ -1,4 +1,4 @@
-import { TextArrow } from "@/components/text-arrow";
+import { TextArrow } from "@/shared/ui/text-arrow";
 
 const rows = [
   { audience: "Lawyer", label: "Feedback on Law Reforms", href: "https://www.lawsociety.org.sg/what-we-do/" },
