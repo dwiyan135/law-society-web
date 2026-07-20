@@ -4,7 +4,7 @@ A modern and responsive website concept for a legal membership organisation. It 
 
 ## Project status
 
-- **Repository:** [dwiyan135/law-society-web-intern-test](https://github.com/dwiyan135/law-society-web)
+- **Repository:** [dwiyan135/law-society-web](https://github.com/dwiyan135/law-society-web)
 - **Live website:** [Open live website](https://the-law-society-web-intern-singapor.vercel.app/)
 - **Current branch:** `main`
 - **Deployment platform:** Vercel
