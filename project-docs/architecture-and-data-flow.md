@@ -1,52 +1,49 @@
-# Architecture
+# Architecture and data flow
 
-## System boundary
+## Application folders
 
-This is a frontend test implementation. It does not introduce authentication, a CMS, database, or general-purpose backend. The only server boundary is the Next.js route handler that proxies and normalizes Guardian news.
+### `src/app`
 
-## Main decisions
+Contains the App Router page, shared layout metadata, global stylesheet, favicon, and `/api/news` route.
 
-- Next.js App Router and TypeScript provide a maintainable component and deployment model.
-- Approved assets are organized under `public/brand`, `public/media`, and `public/decorations`; runtime rendering never depends on temporary export URLs.
-- Navigation content is defined once in `src/shell/navigation/navigation-data.ts` and consumed by desktop, mobile, and search behavior.
-- The mega-menu is an accessible modal dialog whose presentation changes by breakpoint, rather than separate divergent implementations.
-- The desktop drawer uses `100dvh`, vertical overflow, overscroll containment, and a 900px reference minimum so short viewports remain usable without destroying the Figma proportions.
-- Homepage sections use semantic components and document flow rather than reproducing the entire 5602px canvas with absolute positioning.
-- The news API is isolated in `/api/news`; the UI consumes an internal `NewsArticle` contract instead of Guardian's raw response.
-- Fixture mode separates deterministic visual QA from external-service availability.
+### `src/features`
 
-## Navigation flow
+Groups code by user-facing feature. Homepage sections live under `features/homepage`. News UI and server mapping live under `features/news`.
 
-Hamburger → dialog opens → body scroll locks → search receives focus → primary category is selected by pointer/focus/click → desktop submenu updates → link navigation or close → exit animation/fallback → body and trigger focus restore.
+### `src/shell`
 
-Failure protections:
+Contains the header, footer, and shared navigation data. One navigation component changes presentation by breakpoint instead of maintaining separate desktop and mobile implementations.
 
-- The dialog itself scrolls on short viewports.
-- A close timeout prevents a missing `animationend` event from leaving the UI stuck.
-- Focusable nodes are recalculated during each Tab event so search results and changing submenus remain inside the focus trap.
-- Keyboard column movement is independent of pointer interaction.
+### `src/shared`
 
-## News data flow
+Contains reusable SVG icons, text-link UI, and the registry of public asset paths.
 
-Browser → `/api/news` → configuration gate → Guardian request with timeout → response validation and normalization → `NewsResponse` → carousel states.
+### `public`
 
-Failure modes are contained inside Media & Press:
+Stores permanent local images and decorations. Runtime rendering does not depend on temporary export links.
 
-- Fixture mode returns deterministic articles.
-- Missing key returns HTTP 503.
-- Timeout, invalid payload, insufficient results, and upstream errors return controlled 502 responses.
-- The carousel displays retry UI and defensive date/image fallbacks.
+## News request flow
 
-## Verification strategy
+```text
+Browser carousel
+  -> GET /api/news
+  -> server reads LAW_SOCIETY_NEWS_API_KEY
+  -> Guardian search request
+  -> response validation and article mapping
+  -> { articles, source }
+  -> loading, content, or friendly error UI
+```
 
-- `npm run check`: lint, type validation, production build.
-- `npm run audit:source`: structural contracts for navigation, dialogs, carousel, API, internal anchors, secrets, and dead links.
-- `npm run smoke:server`: starts the compiled application and verifies homepage and API behavior through HTTP.
-- `npm run verify`: combines asset, source, build, and server checks.
-- Manual browser checks remain required for visual accuracy, pointer behavior, focus order, responsive clipping, and real external navigation.
+The browser never calls Guardian directly. This keeps the API key out of client JavaScript and gives the UI one stable article format.
 
-## Operational concerns
+## UI and data separation
 
-- Store only `LAW_SOCIETY_NEWS_API_KEY` in deployment secrets.
-- Commit the local Figma assets; never commit `.env.local`.
-- Run `npm run verify`, `npm audit --omit=dev`, and the browser matrix before submission and after deployment.
+`news-service.ts` defines the article contract, Guardian request, validation, fallback-image selection, and fixture data. `route.ts` translates service failures into controlled HTTP responses. `news-carousel.tsx` handles rendering and interaction without knowing the secret or raw Guardian response shape.
+
+## Navigation behavior
+
+The header owns one boolean open state. Opening the dialog locks background scrolling and moves focus to search. Tab remains inside the dialog. Escape, the close button, or the backdrop closes it and returns focus to the trigger. The dialog remains vertically scrollable on short screens while its scrollbar is visually hidden.
+
+## Styling approach
+
+Layout and responsive rules live in `src/app/globals.css`. Shared color and font variables are defined at the top of the file. Section-specific selectors control composition, clipping, and breakpoints. The news track owns horizontal scrolling; the document itself does not scroll sideways.

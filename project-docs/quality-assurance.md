@@ -1,58 +1,52 @@
-# Acceptance Checklist
+# Quality assurance
 
-## Automated gate
+## Automated checks
 
-- [ ] `npm run verify` passes.
-- [ ] `npm audit --omit=dev` reports zero production vulnerabilities.
-- [ ] `git status --short` is clean.
-- [ ] `.env.local`, API keys, tokens, cookies, and credentials are absent from Git.
+Run these commands before publishing a change:
 
-## Visual
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run audit:source
+npm run figma:verify
+npm run smoke:server
+git diff --check
+```
 
-- [ ] Exact approved assets exist under `public/brand`, `public/media`, and `public/decorations`, and `npm run figma:verify` passes.
-- [ ] Desktop hero uses Lady Justice, skyline, maroon geometry, logo, social links, and 128px right rail.
-- [ ] Mobile hero uses the 105px right rail and reference composition.
-- [ ] Statutory cards are 4-up desktop and 2 × 2 mobile.
-- [ ] Anniversary, Road to 2027, Legal Support, Media & Press, Career, and Footer match their references.
-- [ ] Oswald and Montserrat are applied consistently.
-- [ ] No horizontal page overflow exists at 1440, 1024, 402, or 390px.
+- `lint` checks JavaScript and TypeScript rules.
+- `typecheck` validates TypeScript without generating files.
+- `build` compiles the production application.
+- `audit:source` checks important navigation, API, accessibility, and secret boundaries.
+- `figma:verify` confirms the required local images exist.
+- `smoke:server` checks the built homepage, fixture response, and missing-key response.
+- `git diff --check` finds whitespace errors.
 
-## Navigation
+`npm run verify` combines the main project checks into one command.
 
-- [ ] Desktop drawer leaves the blurred homepage visible on the left.
-- [ ] At 1024 × 768, the drawer scrolls from `About Us` through `Advertise`.
-- [ ] Hover, focus, and click update the desktop secondary submenu.
-- [ ] Clicking a desktop category with children does not close the drawer.
-- [ ] Mobile navigation is full-screen and vertically usable.
-- [ ] Search returns matching destinations and Enter opens the first result.
-- [ ] Arrow Up/Down, Home/End, Arrow Right, and Arrow Left work as documented.
-- [ ] Tab and Shift+Tab remain inside the dialog.
-- [ ] Close button, backdrop, and Escape close the dialog.
-- [ ] Body scroll locks while open and restores afterward.
-- [ ] Focus returns to the hamburger after close.
+## Responsive checks
 
-## News API and carousel
+The browser matrix covers widths of 320, 390, 402, 767, 768, 1024, 1279, 1280, 1440, and 1899 pixels at DPR 1.
 
-- [ ] Fixture mode returns at least six articles.
-- [ ] Live mode reports `source: guardian`.
-- [ ] Missing key with fixture disabled returns HTTP 503.
-- [ ] Image, date, title, description, and external link render.
-- [ ] Loading skeleton, friendly error, and retry operate.
-- [ ] 3 cards desktop, 2 tablet, 1 mobile.
-- [ ] Buttons and keyboard arrows move the carousel.
-- [ ] Autoplay pauses independently for hover, focus, hidden tab, and reduced motion.
-- [ ] Broken images use the local fallback once without a retry loop.
+For each width, confirm:
 
-## Other controls
+- document width equals viewport width;
+- content is not clipped unintentionally;
+- the correct navigation presentation appears;
+- the carousel shows one, two, or three complete cards;
+- off-screen news cards remain inside the scroll track; and
+- Career artwork is contained correctly.
 
-- [ ] `Find Lawyer`, statutory cards, legal-support rows, career CTA, social links, footer links, and press links are not dead `#` links.
-- [ ] Anniversary play opens a dialog, Escape/backdrop/close work, focus is contained, and focus restores.
-- [ ] External links that open a new tab use `noopener noreferrer` where applicable.
+## Navigation checks
 
-## Repository and deployment
+Open the menu on desktop and mobile. Confirm the dialog geometry, background scroll lock, initial search focus, reachable final link, hidden visual scrollbar, and working wheel/keyboard scrolling. Close with the button and Escape, then confirm focus returns to the hamburger.
 
-- [ ] Public repository has a truthful multi-commit history.
-- [ ] README contains setup, environment, verification, deployment, and limitations.
-- [ ] Production `/` returns HTTP 200.
-- [ ] Production `/api/news` returns HTTP 200 and `source: guardian`.
-- [ ] Production navigation and carousel pass the same browser matrix.
+## News checks
+
+Confirm that a configured live endpoint returns `source: guardian` and at least six articles. Titles must be clamped to two lines and descriptions to three. Every article CTA must read `Read more`, use the real article URL, open in a new tab, and include safe relationship attributes.
+
+Test the loading skeleton and friendly error separately. Fixture and missing-key behavior are covered by the server smoke script.
+
+## Automated and reviewed work
+
+Source rules, assets, builds, and HTTP behavior are automated. Screenshot review, image crop, typography, focus visibility, animation feel, and comparison with the supplied visual direction still require browser review. Local screenshot evidence is intentionally ignored by Git.

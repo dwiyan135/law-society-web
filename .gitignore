@@ -48,3 +48,5 @@ tsconfig.tsbuildinfo
 # local functional-audit artifacts
 /reports/
 /debug-artifacts/
+/audit-evidence/
+*.before-*
