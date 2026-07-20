@@ -42,3 +42,20 @@ The current production deployment is available at:
 [https://the-law-society-web-intern-singapor.vercel.app/](https://the-law-society-web-intern-singapor.vercel.app/)
 
 Verify both the homepage and the /api/news endpoint after each production deployment.
+
+## Repository and Vercel settings
+
+Use these values when importing the project into Vercel:
+
+| Setting | Value |
+|---|---|
+| GitHub repository | `dwiyan135/law-society-web` |
+| Repository URL | [https://github.com/dwiyan135/law-society-web](https://github.com/dwiyan135/law-society-web) |
+| Recommended Vercel project name | `law-society-web` |
+| Framework Preset | `Next.js` |
+| Root Directory | `.` |
+| Production website | [Open live website](https://the-law-society-web-intern-singapor.vercel.app/) |
+
+Import `dwiyan135/law-society-web` from GitHub.
+
+The Vercel-generated domain does not need to match the repository name. The repository used for deployment must remain `dwiyan135/law-society-web`.

@@ -9,6 +9,22 @@ A modern and responsive website concept for a legal membership organisation. It 
 - **Current branch:** `main`
 - **Deployment platform:** Vercel
 
+## Repository and deployment
+
+Use the following names consistently when setting up this project:
+
+| Item | Value |
+|---|---|
+| GitHub repository | [dwiyan135/law-society-web](https://github.com/dwiyan135/law-society-web) |
+| Git clone URL | `https://github.com/dwiyan135/law-society-web.git` |
+| Local folder after cloning | `law-society-web` |
+| Recommended Vercel project name | `law-society-web` |
+| Production website | [Open live website](https://the-law-society-web-intern-singapor.vercel.app/) |
+
+The GitHub repository name and local folder name are both `law-society-web`.
+
+The Vercel project name and generated domain may be different. This does not change the GitHub repository name or the local setup commands.
+
 ## About the project
 
 Law Society Web is a frontend project focused on presenting legal information in a clear and approachable format.
@@ -90,7 +106,7 @@ Install these tools before running the project:
 
 ```bash
 git clone https://github.com/dwiyan135/law-society-web.git
-cd law-society-web-intern-test
+cd law-society-web
 ```
 
 ### 2. Install dependencies

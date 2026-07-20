@@ -8,7 +8,7 @@ Install Node.js 20 or later and npm. Git is recommended for cloning and reviewin
 
 ```bash
 git clone https://github.com/dwiyan135/law-society-web.git
-cd law-society-web-intern-test
+cd law-society-web
 npm ci
 ```
 
