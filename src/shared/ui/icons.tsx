@@ -79,6 +79,31 @@ export function PeopleIcon(props: IconProps) {
   );
 }
 
+export function CareerIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 53 53" aria-hidden="true" {...common} {...props}>
+      <rect x="7" y="15" width="39" height="29" rx="3" />
+      <path d="M19 15v-4h15v4M7 27h39M22 25v5h9v-5" />
+    </svg>
+  );
+}
+
+export function HomeOrbitIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" {...common} {...props}>
+      <path d="m8 23 16-14 16 14M13 21v18h22V21M20 39V27h8v12" />
+    </svg>
+  );
+}
+
+export function SectionOrbitIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" {...common} {...props}>
+      <path d="M15 8h18M15 40h18M19 8c7 5 7 11 0 16 7 5 7 11 0 16M29 8c-7 5-7 11 0 16-7 5-7 11 0 16" />
+    </svg>
+  );
+}
+
 export function ExternalLinkIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...common} {...props}>

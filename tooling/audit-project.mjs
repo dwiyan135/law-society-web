@@ -32,6 +32,7 @@ const css = await read("src/app/globals.css");
 const header = await read("src/shell/header/header.tsx");
 const anniversary = await read("src/features/homepage/anniversary/anniversary-banner.tsx");
 const carousel = await read("src/features/news/components/news-carousel.tsx");
+const career = await read("src/features/homepage/career/career-banner.tsx");
 const apiRoute = await read("src/app/api/news/route.ts");
 const navigation = await read("src/shell/navigation/navigation-data.ts");
 const gitignore = await read(".gitignore");
@@ -69,9 +70,9 @@ record(
     && header.includes('aria-modal="true"')
     && header.includes('event.key === "Escape"')
     && header.includes("document.body.style.overflow = \"hidden\"")
-    && header.includes("closeFallback")
+    && header.includes("setOpen(false)")
     && header.includes("trigger?.focus()"),
-  "Dialog has Escape close, body locking, focus restoration, and a close-animation fallback.",
+  "Dialog has Escape close, body locking, direct state closure, and focus restoration.",
 );
 record(
   "NAV_SEARCH",
@@ -107,6 +108,30 @@ record(
     && carousel.includes("Date unavailable")
     && carousel.includes("event.currentTarget.onerror = null"),
   "News UI contains loading/error/retry behavior and defensive date/image fallbacks.",
+);
+record(
+  "NEWS_CTA_CONTRACT",
+  carousel.includes("Read more <span")
+    && carousel.includes('target="_blank"')
+    && carousel.includes('rel="noopener noreferrer"'),
+  "News cards keep the required Read more label and safe external-link attributes.",
+);
+record(
+  "CAREER_VECTOR_ICONS",
+  career.includes("<CareerIcon />")
+    && career.includes("<HomeOrbitIcon />")
+    && career.includes("<ScaleIcon />")
+    && career.includes("<SectionOrbitIcon />")
+    && !/[▣⌂⚖§]/u.test(career),
+  "Career symbols use stable SVG components rather than font-dependent glyphs.",
+);
+record(
+  "NAV_SCROLLBAR_HIDDEN",
+  css.includes("scrollbar-width: none")
+    && css.includes("-ms-overflow-style: none")
+    && css.includes(".navigation-dialog::-webkit-scrollbar { width: 0; height: 0; display: none; }")
+    && css.includes("overflow-y: auto"),
+  "Navigation remains vertically scrollable while its visual scrollbar is hidden.",
 );
 record(
   "API_BOUNDARY",

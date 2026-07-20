@@ -39,7 +39,6 @@ function SocialLinks() {
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [closing, setClosing] = useState(false);
   const [activeKey, setActiveKey] = useState(navigationSections[0].key);
   const [query, setQuery] = useState("");
 
@@ -61,17 +60,9 @@ export function Header() {
       .slice(0, 10);
   }, [query]);
 
-  const openMenu = useCallback(() => {
-    setClosing(false);
-    setQuery("");
-    setActiveKey(navigationSections[0].key);
-    setOpen(true);
-  }, []);
-
   const closeMenu = useCallback(() => {
-    if (!open || closing) return;
-    setClosing(true);
-  }, [closing, open]);
+    setOpen(false);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -115,19 +106,6 @@ export function Header() {
       trigger?.focus();
     };
   }, [closeMenu, open]);
-
-  useEffect(() => {
-    if (!open || !closing) return;
-
-    // Animation events can be skipped by some browsers, extensions, or reduced-motion settings.
-    // This timeout guarantees that the dialog never remains stuck in an inert closing state.
-    const closeFallback = window.setTimeout(() => {
-      setOpen(false);
-      setClosing(false);
-    }, 400);
-
-    return () => window.clearTimeout(closeFallback);
-  }, [closing, open]);
 
   const focusRelativeLink = (
     selector: string,
@@ -256,9 +234,9 @@ export function Header() {
             ref={openButtonRef}
             type="button"
             className="menu-trigger"
-            onClick={openMenu}
+            onClick={() => setOpen(true)}
             aria-label="Open navigation menu"
-            aria-expanded={open && !closing}
+            aria-expanded={open}
             aria-controls="main-navigation-dialog"
           >
             <MenuIcon />
@@ -272,7 +250,7 @@ export function Header() {
 
       {open && (
         <div
-          className={`nav-backdrop${closing ? " is-closing" : ""}`}
+          className="nav-backdrop"
           role="presentation"
           onPointerDown={(event) => {
             if (event.target === event.currentTarget) closeMenu();
@@ -281,21 +259,15 @@ export function Header() {
           <div
             id="main-navigation-dialog"
             ref={dialogRef}
-            className={`navigation-dialog${closing ? " is-closing" : ""}`}
+            className="navigation-dialog"
             role="dialog"
             aria-modal="true"
             aria-label="Main navigation"
-            onAnimationEnd={(event) => {
-              if (event.target === event.currentTarget && closing) {
-                setOpen(false);
-                setClosing(false);
-              }
-            }}
           >
             <div className="navigation-dialog-inner">
               <div className="navigation-topbar">
                 <SocialLinks />
-                <button className="navigation-close" type="button" onClick={closeMenu} aria-label="Close navigation menu">
+                <button className="navigation-close" type="button" onClick={() => setOpen(false)} aria-label="Close navigation menu">
                   <CloseIcon />
                 </button>
               </div>
