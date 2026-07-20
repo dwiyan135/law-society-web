@@ -5,7 +5,7 @@ A modern and responsive website concept for a legal membership organisation. It 
 ## Project status
 
 - **Repository:** [dwiyan135/law-society-web-intern-test](https://github.com/dwiyan135/law-society-web-intern-test)
-- **Live website:** Deployment pending
+- **Live website:** [Open live demo](https://law-society-web-intern-test-4pv58bsoa-dwiyans-projects.vercel.app/)
 - **Current branch:** `main`
 - **Deployment platform:** Vercel
 
@@ -274,6 +274,14 @@ npm run verify
 
 Detailed information is available in the [quality assurance guide](project-docs/quality-assurance.md).
 
+## Deployment
+
+The application is currently available at:
+
+[https://law-society-web-intern-test-4pv58bsoa-dwiyans-projects.vercel.app/](https://law-society-web-intern-test-4pv58bsoa-dwiyans-projects.vercel.app/)
+
+The deployment is connected to the GitHub repository and hosted on Vercel.
+
 ## Deploying to Vercel
 
 The project can be deployed directly from GitHub.
@@ -311,7 +319,7 @@ See the [Vercel deployment guide](project-docs/vercel-deployment.md) for detaile
 - Local images are used when an article does not provide a thumbnail.
 - The anniversary control opens an information panel because the current project does not include a playable video.
 - Scroll-triggered entrance animations are not part of the current version.
-- The public Vercel URL will be added after deployment.
+- The application is publicly available through Vercel.
 
 ## Project ownership
 
