@@ -35,3 +35,10 @@ After deployment:
 7. Add the final deployment URL to the README Live demo section.
 
 If the API returns a missing-key response, confirm the variable name and environment scope, then redeploy.
+## Current deployment
+
+The current production deployment is available at:
+
+[https://the-law-society-web-intern-singapor.vercel.app/](https://the-law-society-web-intern-singapor.vercel.app/)
+
+Verify both the homepage and the /api/news endpoint after each production deployment.

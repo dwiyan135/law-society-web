@@ -5,7 +5,7 @@ A modern and responsive website concept for a legal membership organisation. It 
 ## Project status
 
 - **Repository:** [dwiyan135/law-society-web-intern-test](https://github.com/dwiyan135/law-society-web)
-- **Live website:** Deployment pending
+- **Live website:** [Open live website](https://the-law-society-web-intern-singapor.vercel.app/)
 - **Current branch:** `main`
 - **Deployment platform:** Vercel
 
@@ -278,7 +278,7 @@ Detailed information is available in the [quality assurance guide](project-docs/
 
 The application is currently available at:
 
-[Deployment pending](Deployment pending)
+[[Open live website](https://the-law-society-web-intern-singapor.vercel.app/)]([Open live website](https://the-law-society-web-intern-singapor.vercel.app/))
 
 The deployment is connected to the GitHub repository and hosted on Vercel.
 
@@ -299,7 +299,7 @@ The project can be deployed directly from GitHub.
 6. Open the generated website.
 7. Check the homepage.
 8. Check the `/api/news` endpoint.
-9. Add the final deployment URL to this README.
+9. Confirm that the live website URL in this README is current.
 
 See the [Vercel deployment guide](project-docs/vercel-deployment.md) for detailed instructions.
 
